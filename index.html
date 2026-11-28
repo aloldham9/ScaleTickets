@@ -39,16 +39,8 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
     }
 
-    h1 {
-      margin: 0 0 6px;
-      font-size: 1.6rem;
-    }
-
-    .subtitle {
-      margin: 0 0 20px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
+    h1 { margin: 0 0 6px; font-size: 1.6rem; }
+    .subtitle { margin: 0 0 20px; color: var(--muted); font-size: 0.95rem; }
 
     .mode-switch {
       display: grid;
@@ -80,16 +72,8 @@
       margin-bottom: 18px;
     }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    label {
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    label { font-weight: 600; font-size: 0.9rem; }
 
     input[type="text"],
     input[type="number"] {
@@ -100,10 +84,7 @@
       font-size: 0.95rem;
     }
 
-    input[readonly] {
-      background: #f9fafb;
-      font-weight: 600;
-    }
+    input[readonly] { background: #f9fafb; font-weight: 600; }
 
     .checkbox-row {
       display: flex;
@@ -125,11 +106,7 @@
       cursor: pointer;
     }
 
-    .check-item input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      cursor: pointer;
-    }
+    .check-item input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; }
 
     #splitSection {
       display: none;
@@ -140,9 +117,7 @@
       margin-bottom: 20px;
     }
 
-    #splitSection.active {
-      display: block;
-    }
+    #splitSection.active { display: block; }
 
     .split-header {
       display: flex;
@@ -153,11 +128,7 @@
       flex-wrap: wrap;
     }
 
-    .split-header h2,
-    .lookup-card h2 {
-      margin: 0;
-      font-size: 1.1rem;
-    }
+    .split-header h2, .lookup-card h2 { margin: 0; font-size: 1.1rem; }
 
     .split-row {
       display: grid;
@@ -172,21 +143,11 @@
     }
 
     @media (max-width: 680px) {
-      .split-row {
-        grid-template-columns: 1fr;
-      }
+      .split-row { grid-template-columns: 1fr; }
     }
 
-    .lookup-bar {
-      display: flex;
-      gap: 10px;
-      align-items: end;
-      margin-bottom: 18px;
-    }
-
-    .lookup-bar .field {
-      flex: 1;
-    }
+    .lookup-bar { display: flex; gap: 10px; align-items: end; margin-bottom: 18px; }
+    .lookup-bar .field { flex: 1; }
 
     .lookup-card {
       background: var(--info-bg);
@@ -217,11 +178,7 @@
       letter-spacing: 0.03em;
     }
 
-    .summary-value {
-      font-weight: 700;
-      font-size: 1rem;
-      margin-top: 3px;
-    }
+    .summary-value { font-weight: 700; font-size: 1rem; margin-top: 3px; }
 
     .confirm-box {
       background: #eff6ff;
@@ -240,49 +197,14 @@
       cursor: pointer;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      padding: 12px 22px;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-    }
-
-    .btn-secondary {
-      background: #e5e7eb;
-      color: var(--text);
-    }
-
-    .btn-remove {
-      background: #fee2e2;
-      color: var(--danger);
-      padding: 10px 12px;
-    }
-
-    button:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .actions {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-top: 8px;
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    #statusMessage {
-      margin-top: 16px;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
+    .btn-primary { background: var(--primary); color: #fff; padding: 12px 22px; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-secondary { background: #e5e7eb; color: var(--text); }
+    .btn-remove { background: #fee2e2; color: var(--danger); padding: 10px 12px; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .actions { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+    .hidden { display: none; }
+    #statusMessage { margin-top: 16px; font-weight: 600; font-size: 0.95rem; }
     .status-ok { color: var(--success); }
     .status-err { color: var(--danger); }
   </style>
@@ -304,7 +226,6 @@
           <label for="outTicketNumber">Scale Ticket Number *</label>
           <input type="text" id="outTicketNumber" required placeholder="e.g. T-10482" />
         </div>
-
         <div class="field">
           <label for="outOperator">Scale Operator *</label>
           <input type="text" id="outOperator" required placeholder="Operator name or initials" />
@@ -316,7 +237,6 @@
           <label for="customerName">Customer Name *</label>
           <input type="text" id="customerName" required placeholder="Customer name" />
         </div>
-
         <div class="field">
           <label for="companyName">Company Name *</label>
           <input type="text" id="companyName" required placeholder="Company name" />
@@ -335,12 +255,10 @@
           <input type="checkbox" id="singleCheck" name="ticketType" value="Single" />
           Single
         </label>
-
         <label class="check-item">
           <input type="checkbox" id="doubleCheck" name="ticketType" value="Double" />
           Double
         </label>
-
         <label class="check-item">
           <input type="checkbox" id="splitTicketCheck" />
           Split ticket? (Yes / No)
@@ -414,12 +332,10 @@
             <label for="weightIn">Weight In (Empty Totes) *</label>
             <input type="number" step="any" id="weightIn" required placeholder="0.00" />
           </div>
-
           <div class="field">
             <label for="calcProductWeight">Total Product Weight</label>
             <input type="number" step="any" id="calcProductWeight" readonly />
           </div>
-
           <div class="field">
             <label for="inOperator">Scale Operator (Weigh In) *</label>
             <input type="text" id="inOperator" required placeholder="Operator name or initials" />
@@ -436,6 +352,7 @@
   </div>
 
   <script>
+    // PASTE YOUR GOOGLE WEB APP URL INSIDE THE QUOTES BELOW:
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzGAAe0G7eMq1KV2u8dhxMUz2BjU2XiJUg6Z8OERtJ5DtuxQhdHdDtvOiVh8-_o1kEqTA/exec";
     const MAX_SPLITS = 5;
 
@@ -445,7 +362,6 @@
     const weighInForm = document.getElementById("weighInForm");
     const statusEl = document.getElementById("statusMessage");
 
-    // Weigh Out elements
     const singleCheck = document.getElementById("singleCheck");
     const doubleCheck = document.getElementById("doubleCheck");
     const splitTicketCheck = document.getElementById("splitTicketCheck");
@@ -454,7 +370,6 @@
     const addSplitBtn = document.getElementById("addSplitBtn");
     const submitWeighOutBtn = document.getElementById("submitWeighOutBtn");
 
-    // Weigh In elements
     const lookupTicketInput = document.getElementById("lookupTicketNumber");
     const lookupBtn = document.getElementById("lookupBtn");
     const lookupDetails = document.getElementById("lookupDetails");
@@ -667,4 +582,76 @@
         document.getElementById("infoWeightOut").textContent = loadedTicket.weightOut ?? "-";
         document.getElementById("infoType").textContent = loadedTicket.ticketType || "-";
         document.getElementById("infoSplit").textContent = loadedTicket.splitTicket || "No";
-        document.getElementById("infoOutOperator")
+        document.getElementById("infoOutOperator").textContent = loadedTicket.weighOutOperator || "-";
+
+        lookupDetails.classList.remove("hidden");
+        weighInInputs.classList.remove("hidden");
+        setStatus(`Ticket ${ticketNumber} loaded. Confirm details and enter empty weight.`, "ok");
+      } catch (err) {
+        setStatus(`Error: ${err.message}`, "err");
+      } finally {
+        lookupBtn.disabled = false;
+      }
+    }
+
+    lookupBtn.addEventListener("click", lookupTicket);
+
+    weightInEl.addEventListener("input", () => {
+      if (!loadedTicket) return;
+      const wOut = parseFloat(loadedTicket.weightOut);
+      const wIn = parseFloat(weightInEl.value);
+      if (!Number.isNaN(wOut) && !Number.isNaN(wIn)) {
+        calcProductWeightEl.value = Number(Math.abs(wOut - wIn).toFixed(4));
+      } else {
+        calcProductWeightEl.value = "";
+      }
+    });
+
+    weighInForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!loadedTicket) {
+        setStatus("Please look up a ticket first.", "err");
+        return;
+      }
+      if (!confirmCustomerCheck.checked) {
+        setStatus("Please check the box confirming the customer information.", "err");
+        return;
+      }
+
+      const payload = {
+        mode: "weighIn",
+        timestamp: new Date().toISOString(),
+        ticketNumber: loadedTicket.ticketNumber,
+        weightIn: parseFloat(weightInEl.value),
+        scaleOperator: document.getElementById("inOperator").value.trim(),
+        customerConfirmed: confirmCustomerCheck.checked
+      };
+
+      submitWeighInBtn.disabled = true;
+      setStatus("Saving Weigh In...");
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        if (!res.ok || result.status !== "success") {
+          throw new Error(result.message || "Failed to save Weigh In.");
+        }
+
+        setStatus(`Weigh In completed for Ticket ${loadedTicket.ticketNumber}! Net Weight: ${result.totalProductWeight}`, "ok");
+        weighInForm.reset();
+        lookupDetails.classList.add("hidden");
+        weighInInputs.classList.add("hidden");
+        loadedTicket = null;
+      } catch (err) {
+        setStatus(`Error: ${err.message}`, "err");
+      } finally {
+        submitWeighInBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
