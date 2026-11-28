@@ -14,6 +14,7 @@
       --primary-hover: #1e40af;
       --border: #d1d5db;
       --accent-bg: #eff6ff;
+      --info-bg: #f8fafc;
       --danger: #b91c1c;
       --success: #15803d;
     }
@@ -29,7 +30,7 @@
     }
 
     .container {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
@@ -44,9 +45,32 @@
     }
 
     .subtitle {
-      margin: 0 0 24px;
+      margin: 0 0 20px;
       color: var(--muted);
       font-size: 0.95rem;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .mode-btn {
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: var(--text);
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
     }
 
     .grid {
@@ -129,7 +153,8 @@
       flex-wrap: wrap;
     }
 
-    .split-header h2 {
+    .split-header h2,
+    .lookup-card h2 {
       margin: 0;
       font-size: 1.1rem;
     }
@@ -150,6 +175,60 @@
       .split-row {
         grid-template-columns: 1fr;
       }
+    }
+
+    .lookup-bar {
+      display: flex;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .lookup-bar .field {
+      flex: 1;
+    }
+
+    .lookup-card {
+      background: var(--info-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .summary-box {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    .summary-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .summary-value {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-top: 3px;
+    }
+
+    .confirm-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-top: 10px;
     }
 
     button {
@@ -194,6 +273,10 @@
       margin-top: 8px;
     }
 
+    .hidden {
+      display: none;
+    }
+
     #statusMessage {
       margin-top: 16px;
       font-weight: 600;
@@ -207,47 +290,43 @@
 <body>
   <div class="container">
     <h1>Scale House Ticket Entry</h1>
-    <p class="subtitle">Submit scale ticket weights and optional split allocations directly to Google Sheets.</p>
+    <p class="subtitle">Weigh out full totes first, then look up the ticket number when empty totes return to weigh in.</p>
 
-    <form id="ticketForm">
+    <div class="mode-switch" role="tablist">
+      <button type="button" class="mode-btn active" id="tabWeighOut">1. Weigh Out (Full Totes)</button>
+      <button type="button" class="mode-btn" id="tabWeighIn">2. Weigh Back In (Empty Totes)</button>
+    </div>
+
+    <!-- WEIGH OUT FORM -->
+    <form id="weighOutForm">
       <div class="grid">
         <div class="field">
-          <label for="ticketNumber">Scale Ticket Number *</label>
-          <input type="text" id="ticketNumber" name="ticketNumber" required placeholder="e.g. T-10482" />
+          <label for="outTicketNumber">Scale Ticket Number *</label>
+          <input type="text" id="outTicketNumber" required placeholder="e.g. T-10482" />
         </div>
 
         <div class="field">
-          <label for="scaleOperator">Scale Operator *</label>
-          <input type="text" id="scaleOperator" name="scaleOperator" required placeholder="Operator name or initials" />
+          <label for="outOperator">Scale Operator *</label>
+          <input type="text" id="outOperator" required placeholder="Operator name or initials" />
         </div>
       </div>
 
       <div class="grid">
         <div class="field">
           <label for="customerName">Customer Name *</label>
-          <input type="text" id="customerName" name="customerName" required placeholder="Customer name" />
+          <input type="text" id="customerName" required placeholder="Customer name" />
         </div>
 
         <div class="field">
           <label for="companyName">Company Name *</label>
-          <input type="text" id="companyName" name="companyName" required placeholder="Company name" />
+          <input type="text" id="companyName" required placeholder="Company name" />
         </div>
       </div>
 
       <div class="grid">
         <div class="field">
-          <label for="weightIn">Weight In *</label>
-          <input type="number" step="any" id="weightIn" name="weightIn" required placeholder="0.00" />
-        </div>
-
-        <div class="field">
-          <label for="weightOut">Weight Out *</label>
-          <input type="number" step="any" id="weightOut" name="weightOut" required placeholder="0.00" />
-        </div>
-
-        <div class="field">
-          <label for="totalProductWeight">Total Product Weight</label>
-          <input type="number" step="any" id="totalProductWeight" name="totalProductWeight" readonly />
+          <label for="weightOut">Weight Out (Full Totes) *</label>
+          <input type="number" step="any" id="weightOut" required placeholder="0.00" />
         </div>
       </div>
 
@@ -263,7 +342,7 @@
         </label>
 
         <label class="check-item">
-          <input type="checkbox" id="splitTicketCheck" name="splitTicket" />
+          <input type="checkbox" id="splitTicketCheck" />
           Split ticket? (Yes / No)
         </label>
       </div>
@@ -277,49 +356,137 @@
       </div>
 
       <div class="actions">
-        <button type="submit" class="btn-primary" id="submitBtn">Submit Ticket</button>
-        <button type="reset" class="btn-secondary" id="resetBtn">Clear Form</button>
+        <button type="submit" class="btn-primary" id="submitWeighOutBtn">Record Weigh Out</button>
+        <button type="reset" class="btn-secondary" id="resetWeighOutBtn">Clear Form</button>
+      </div>
+    </form>
+
+    <!-- WEIGH BACK IN FORM -->
+    <form id="weighInForm" class="hidden">
+      <div class="lookup-bar">
+        <div class="field">
+          <label for="lookupTicketNumber">Look Up Scale Ticket Number *</label>
+          <input type="text" id="lookupTicketNumber" required placeholder="Enter existing ticket # (e.g. T-10482)" />
+        </div>
+        <button type="button" class="btn-secondary" id="lookupBtn">Find Ticket</button>
       </div>
 
-      <div id="statusMessage" role="status" aria-live="polite"></div>
+      <div id="lookupDetails" class="lookup-card hidden">
+        <h2>Saved Ticket &amp; Customer Information</h2>
+        <div class="summary-grid">
+          <div class="summary-box">
+            <div class="summary-label">Customer Name</div>
+            <div class="summary-value" id="infoCustomer">-</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-label">Company Name</div>
+            <div class="summary-value" id="infoCompany">-</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-label">Weight Out (Full)</div>
+            <div class="summary-value" id="infoWeightOut">-</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-label">Single / Double</div>
+            <div class="summary-value" id="infoType">-</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-label">Split Ticket?</div>
+            <div class="summary-value" id="infoSplit">-</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-label">Weigh Out Operator</div>
+            <div class="summary-value" id="infoOutOperator">-</div>
+          </div>
+        </div>
+
+        <div class="confirm-box">
+          <label class="check-item">
+            <input type="checkbox" id="confirmCustomerCheck" required />
+            I confirm the customer and company information above matches the returning empty totes.
+          </label>
+        </div>
+      </div>
+
+      <div id="weighInInputs" class="hidden">
+        <div class="grid">
+          <div class="field">
+            <label for="weightIn">Weight In (Empty Totes) *</label>
+            <input type="number" step="any" id="weightIn" required placeholder="0.00" />
+          </div>
+
+          <div class="field">
+            <label for="calcProductWeight">Total Product Weight</label>
+            <input type="number" step="any" id="calcProductWeight" readonly />
+          </div>
+
+          <div class="field">
+            <label for="inOperator">Scale Operator (Weigh In) *</label>
+            <input type="text" id="inOperator" required placeholder="Operator name or initials" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary" id="submitWeighInBtn">Complete Weigh In</button>
+        </div>
+      </div>
     </form>
+
+    <div id="statusMessage" role="status" aria-live="polite"></div>
   </div>
 
   <script>
-    // Replace with your deployed Google Apps Script Web App URL
     const SCRIPT_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL";
     const MAX_SPLITS = 5;
 
-    const weightInEl = document.getElementById("weightIn");
-    const weightOutEl = document.getElementById("weightOut");
-    const totalWeightEl = document.getElementById("totalProductWeight");
+    const tabWeighOut = document.getElementById("tabWeighOut");
+    const tabWeighIn = document.getElementById("tabWeighIn");
+    const weighOutForm = document.getElementById("weighOutForm");
+    const weighInForm = document.getElementById("weighInForm");
+    const statusEl = document.getElementById("statusMessage");
+
+    // Weigh Out elements
     const singleCheck = document.getElementById("singleCheck");
     const doubleCheck = document.getElementById("doubleCheck");
     const splitTicketCheck = document.getElementById("splitTicketCheck");
     const splitSection = document.getElementById("splitSection");
     const splitRowsEl = document.getElementById("splitRows");
     const addSplitBtn = document.getElementById("addSplitBtn");
-    const ticketForm = document.getElementById("ticketForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const statusEl = document.getElementById("statusMessage");
+    const submitWeighOutBtn = document.getElementById("submitWeighOutBtn");
 
-    function updateTotalWeight() {
-      const wIn = parseFloat(weightInEl.value);
-      const wOut = parseFloat(weightOutEl.value);
+    // Weigh In elements
+    const lookupTicketInput = document.getElementById("lookupTicketNumber");
+    const lookupBtn = document.getElementById("lookupBtn");
+    const lookupDetails = document.getElementById("lookupDetails");
+    const weighInInputs = document.getElementById("weighInInputs");
+    const confirmCustomerCheck = document.getElementById("confirmCustomerCheck");
+    const weightInEl = document.getElementById("weightIn");
+    const calcProductWeightEl = document.getElementById("calcProductWeight");
+    const submitWeighInBtn = document.getElementById("submitWeighInBtn");
 
-      if (Number.isNaN(wIn) || Number.isNaN(wOut)) {
-        totalWeightEl.value = "";
-        return;
-      }
+    let loadedTicket = null;
 
-      const diff = Math.abs(wIn - wOut);
-      totalWeightEl.value = Number(diff.toFixed(4));
+    function setStatus(msg, type = "") {
+      statusEl.textContent = msg;
+      statusEl.className = type === "ok" ? "status-ok" : type === "err" ? "status-err" : "";
     }
 
-    weightInEl.addEventListener("input", updateTotalWeight);
-    weightOutEl.addEventListener("input", updateTotalWeight);
+    tabWeighOut.addEventListener("click", () => {
+      tabWeighOut.classList.add("active");
+      tabWeighIn.classList.remove("active");
+      weighOutForm.classList.remove("hidden");
+      weighInForm.classList.add("hidden");
+      setStatus("");
+    });
 
-    // Keep Single vs Double checkboxes mutually exclusive
+    tabWeighIn.addEventListener("click", () => {
+      tabWeighIn.classList.add("active");
+      tabWeighOut.classList.remove("active");
+      weighInForm.classList.remove("hidden");
+      weighOutForm.classList.add("hidden");
+      setStatus("");
+    });
+
     singleCheck.addEventListener("change", () => {
       if (singleCheck.checked) doubleCheck.checked = false;
     });
@@ -362,8 +529,7 @@
     function refreshSplitControls() {
       const count = splitRowsEl.children.length;
       addSplitBtn.disabled = count >= MAX_SPLITS;
-      const removeButtons = splitRowsEl.querySelectorAll(".btn-remove");
-      removeButtons.forEach((btn) => {
+      splitRowsEl.querySelectorAll(".btn-remove").forEach((btn) => {
         btn.disabled = count <= 1;
       });
     }
@@ -382,27 +548,24 @@
     });
 
     addSplitBtn.addEventListener("click", () => {
-      const currentCount = splitRowsEl.children.length;
-      if (currentCount < MAX_SPLITS) {
-        splitRowsEl.appendChild(createSplitRow(currentCount + 1));
+      const count = splitRowsEl.children.length;
+      if (count < MAX_SPLITS) {
+        splitRowsEl.appendChild(createSplitRow(count + 1));
         refreshSplitControls();
       }
     });
 
-    ticketForm.addEventListener("reset", () => {
+    weighOutForm.addEventListener("reset", () => {
       setTimeout(() => {
-        totalWeightEl.value = "";
         splitTicketCheck.checked = false;
         splitSection.classList.remove("active");
         splitRowsEl.innerHTML = "";
-        statusEl.textContent = "";
-        statusEl.className = "";
+        setStatus("");
       }, 0);
     });
 
-    ticketForm.addEventListener("submit", async (e) => {
+    weighOutForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      updateTotalWeight();
 
       const isSplit = splitTicketCheck.checked;
       const splits = [];
@@ -410,8 +573,7 @@
       if (isSplit) {
         const rows = Array.from(splitRowsEl.querySelectorAll(".split-row"));
         if (rows.length < 1 || rows.length > MAX_SPLITS) {
-          statusEl.textContent = "Please include between 1 and 5 splits.";
-          statusEl.className = "status-err";
+          setStatus("Please include between 1 and 5 splits.", "err");
           return;
         }
 
@@ -422,73 +584,87 @@
           const splitPercentage = parseFloat(row.querySelector(".split-pct").value);
 
           if (!splitTicketNumber || !splitCustomerCompany || Number.isNaN(splitPercentage)) {
-            statusEl.textContent = "Please complete all fields for every split row.";
-            statusEl.className = "status-err";
+            setStatus("Please complete all fields for every split row.", "err");
             return;
           }
 
           totalPct += splitPercentage;
-          splits.push({
-            splitTicketNumber,
-            splitCustomerCompany,
-            splitPercentage
-          });
+          splits.push({ splitTicketNumber, splitCustomerCompany, splitPercentage });
         }
 
         if (Math.abs(totalPct - 100) > 0.01) {
-          statusEl.textContent = `Split percentages currently total ${totalPct}%. They should total 100%.`;
-          statusEl.className = "status-err";
+          setStatus(`Split percentages total ${totalPct}%. They should total 100%.`, "err");
           return;
         }
       }
 
-      const ticketType = singleCheck.checked
-        ? "Single"
-        : doubleCheck.checked
-        ? "Double"
-        : "";
+      const ticketType = singleCheck.checked ? "Single" : doubleCheck.checked ? "Double" : "";
+      const ticketNumber = document.getElementById("outTicketNumber").value.trim();
 
       const payload = {
+        mode: "weighOut",
         timestamp: new Date().toISOString(),
-        ticketNumber: document.getElementById("ticketNumber").value.trim(),
+        ticketNumber,
         splitTicket: isSplit ? "Yes" : "No",
         splits,
         customerName: document.getElementById("customerName").value.trim(),
         companyName: document.getElementById("companyName").value.trim(),
-        weightIn: parseFloat(weightInEl.value),
-        weightOut: parseFloat(weightOutEl.value),
-        totalProductWeight: parseFloat(totalWeightEl.value),
+        weightOut: parseFloat(document.getElementById("weightOut").value),
         ticketType,
-        scaleOperator: document.getElementById("scaleOperator").value.trim()
+        scaleOperator: document.getElementById("outOperator").value.trim()
       };
 
-      submitBtn.disabled = true;
-      statusEl.textContent = "Submitting ticket...";
-      statusEl.className = "";
+      submitWeighOutBtn.disabled = true;
+      setStatus("Recording Weigh Out ticket...");
 
       try {
-        // Apps Script web apps work reliably with text/plain to avoid preflight CORS blocks
-        const response = await fetch(SCRIPT_URL, {
+        const res = await fetch(SCRIPT_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-
-        const result = await response.json();
-        if (!response.ok || result.status !== "success") {
-          throw new Error(result.message || "Failed to record ticket.");
+        const result = await res.json();
+        if (!res.ok || result.status !== "success") {
+          throw new Error(result.message || "Failed to save Weigh Out ticket.");
         }
 
-        statusEl.textContent = `Ticket ${payload.ticketNumber} recorded to Google Sheet.`;
-        statusEl.className = "status-ok";
-        ticketForm.reset();
+        setStatus(`Weigh Out recorded for Ticket ${ticketNumber}. Ready when empty totes return.`, "ok");
+        weighOutForm.reset();
       } catch (err) {
-        statusEl.textContent = `Error submitting ticket: ${err.message}`;
-        statusEl.className = "status-err";
+        setStatus(`Error: ${err.message}`, "err");
       } finally {
-        submitBtn.disabled = false;
+        submitWeighOutBtn.disabled = false;
       }
     });
-  </script>
-</body>
-</html>
+
+    async function lookupTicket() {
+      const ticketNumber = lookupTicketInput.value.trim();
+      if (!ticketNumber) {
+        setStatus("Enter a Scale Ticket Number to look up.", "err");
+        return;
+      }
+
+      lookupBtn.disabled = true;
+      setStatus(`Looking up Ticket ${ticketNumber}...`);
+      lookupDetails.classList.add("hidden");
+      weighInInputs.classList.add("hidden");
+      confirmCustomerCheck.checked = false;
+      calcProductWeightEl.value = "";
+      loadedTicket = null;
+
+      try {
+        const url = `${SCRIPT_URL}?action=lookup&ticketNumber=${encodeURIComponent(ticketNumber)}`;
+        const res = await fetch(url);
+        const result = await res.json();
+
+        if (!res.ok || result.status !== "success" || !result.ticket) {
+          throw new Error(result.message || "Ticket not found.");
+        }
+
+        loadedTicket = result.ticket;
+        document.getElementById("infoCustomer").textContent = loadedTicket.customerName || "-";
+        document.getElementById("infoCompany").textContent = loadedTicket.companyName || "-";
+        document.getElementById("infoWeightOut").textContent = loadedTicket.weightOut ?? "-";
+        document.getElementById("infoType").textContent = loadedTicket.ticketType || "-";
+        document.getElementById("infoSplit").textContent = loadedTicket.splitTicket || "No";
+        document.getElementById("infoOutOperator")
